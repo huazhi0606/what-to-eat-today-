@@ -1,0 +1,333 @@
+* { box-sizing: border-box; }
+    html, body { min-height: 100%; margin: 0; }
+    body {
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: #e9e9ed;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .phone {
+      position: relative;
+      container-type: inline-size;
+      width: min(375px, 100%);
+      aspect-ratio: 375 / 812;
+      overflow: hidden;
+      background: #f5f5f7;
+      box-shadow: 0 24px 70px rgb(20 20 30 / 18%);
+    }
+    .phone img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .food-carousel {
+      position: absolute;
+      z-index: 2;
+      top: 12.931%;
+      left: 0;
+      width: 100%;
+      height: 28.325%;
+      overflow: hidden;
+      background: #f5f5f7;
+    }
+    .food-row {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 44.783%;
+      overflow: hidden;
+    }
+    .food-row:first-child { top: 0; }
+    .food-row:last-child { bottom: 0; }
+    .food-track {
+      display: flex;
+      align-items: stretch;
+      gap: 2.381%;
+      width: 268.8%;
+      height: 100%;
+      will-change: transform;
+    }
+    .food-card {
+      display: grid;
+      flex: 0 0 10.119%;
+      place-items: center;
+      border-radius: 14px;
+      background: #fff;
+      font-size: 11cqi;
+      line-height: 1;
+      user-select: none;
+    }
+    .move-left { animation: slide-left 12s linear infinite; }
+    .move-right { animation: slide-right 12s linear infinite; }
+    @keyframes slide-left {
+      from { transform: translateX(-2.183%); }
+      to { transform: translateX(-52.183%); }
+    }
+    @keyframes slide-right {
+      from { transform: translateX(-52.183%); }
+      to { transform: translateX(-2.183%); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .food-track { animation-play-state: paused; }
+    }
+    .mood-picker {
+      position: absolute;
+      z-index: 3;
+      top: 70.69%;
+      left: 0;
+      width: 100%;
+      height: 15.15%;
+      background: #fff;
+    }
+    .mood-option {
+      position: absolute;
+      top: 9.76%;
+      display: grid;
+      place-items: center;
+      width: 25.067%;
+      height: 82.114%;
+      padding: 0;
+      border: 2px solid #e6e6e8;
+      border-radius: 15px;
+      background: #fff;
+      color: #050507;
+      cursor: pointer;
+      font: inherit;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform .2s ease, background-color .2s ease;
+    }
+    .mood-option:nth-child(1) { left: 7.733%; }
+    .mood-option:nth-child(2) { left: 37.6%; }
+    .mood-option:nth-child(3) { left: 67.467%; }
+    .mood-option:active { transform: scale(.97); }
+    .mood-face {
+      position: relative;
+      width: 34%;
+      height: 16%;
+      margin-bottom: 5%;
+    }
+    .mood-content {
+      display: grid;
+      width: 100%;
+      height: 65%;
+      place-items: center;
+    }
+    .mood-face::before,
+    .mood-face::after {
+      content: "";
+      position: absolute;
+      top: 20%;
+      width: 30%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: #050507;
+    }
+    .mood-face::before { left: 5%; }
+    .mood-face::after { right: 5%; }
+    .mood-label {
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 4.267cqi;
+      font-weight: 600;
+      line-height: 1.3;
+      white-space: pre-line;
+    }
+    .mood-option[aria-pressed="true"] {
+      top: 0;
+      width: 30.133%;
+      height: 100%;
+      border: 0;
+      border-radius: 28% 24% 22% 24%;
+      background: linear-gradient(#ffe119, #ffd00a);
+      box-shadow: inset 0 0 0 4px #ffc20a;
+    }
+    .mood-option:nth-child(1)[aria-pressed="true"] { left: 6.4%; }
+    .mood-option:nth-child(2)[aria-pressed="true"] { left: 34.933%; }
+    .mood-option:nth-child(3)[aria-pressed="true"] { left: 63.467%; }
+    .mood-option .selected-art { display: none; }
+    .mood-option[data-mood="casual"][aria-pressed="true"] {
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+    .mood-option[data-mood="casual"][aria-pressed="true"] .selected-art {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .mood-option[data-mood="casual"][aria-pressed="true"] .mood-content { display: none; }
+    .mood-option[data-mood="indecisive"][aria-pressed="true"] {
+      top: -2.85%;
+      left: 33.733%;
+      width: 32.533%;
+      height: 105.69%;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+    .mood-option[data-mood="indecisive"][aria-pressed="true"] .selected-art {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .mood-option[data-mood="indecisive"][aria-pressed="true"] .mood-content { display: none; }
+    .mood-option[data-mood="treat"][aria-pressed="true"] {
+      top: -2.03%;
+      left: 63.2%;
+      width: 31.467%;
+      height: 104.065%;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+    .mood-option[data-mood="treat"][aria-pressed="true"] .selected-art {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .mood-option[data-mood="treat"][aria-pressed="true"] .mood-content { display: none; }
+    .choose-button {
+      position: absolute;
+      z-index: 4;
+      left: 7.733%;
+      top: 89.409%;
+      width: 84.8%;
+      height: 7.02%;
+      padding: 0;
+      border: 0;
+      border-radius: 9px;
+      background: transparent;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .choose-button:focus-visible { outline: 3px solid #2cd917; outline-offset: 3px; }
+    .result-screen {
+      position: absolute;
+      z-index: 10;
+      inset: 0;
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .28s ease;
+    }
+    .result-screen.is-visible {
+      visibility: visible;
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .result-art { object-fit: cover !important; }
+    .back-button {
+      position: absolute;
+      z-index: 11;
+      top: 3.2%;
+      left: 0;
+      width: 12%;
+      height: 7%;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+    .reselect-button {
+      position: absolute;
+      z-index: 11;
+      left: 2.05%;
+      top: 84.55%;
+      width: 31%;
+      height: 7%;
+      padding: 0;
+      border: 0;
+      border-radius: 17px;
+      background: transparent;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .reselect-button:focus-visible { outline: 3px solid #2cd917; outline-offset: 3px; }
+    .share-button {
+      position: absolute;
+      z-index: 11;
+      left: 36.05%;
+      top: 84.9%;
+      width: 61.8%;
+      height: 6.9%;
+      padding: 0;
+      border: 0;
+      border-radius: 17px;
+      background: transparent;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .share-button:focus-visible { outline: 3px solid #2cd917; outline-offset: 3px; }
+    .share-overlay {
+      position: absolute;
+      z-index: 12;
+      inset: 0;
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .24s ease;
+    }
+    .share-overlay.is-visible {
+      visibility: visible;
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .share-overlay > img { object-fit: cover !important; }
+    .retry-overlay {
+      position: absolute;
+      z-index: 12;
+      inset: 0;
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .24s ease;
+    }
+    .retry-overlay.is-visible {
+      visibility: visible;
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .retry-overlay > img { object-fit: cover !important; }
+    .retry-back-button {
+      position: absolute;
+      z-index: 13;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 39%;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .retry-confirm-button {
+      position: absolute;
+      z-index: 13;
+      left: 2.5%;
+      top: 82.55%;
+      width: 95%;
+      height: 7.7%;
+      padding: 0;
+      border: 0;
+      border-radius: 22px;
+      background: transparent;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .close-share-button {
+      position: absolute;
+      z-index: 13;
+      left: 45.7%;
+      top: 67.3%;
+      width: 8.65%;
+      height: 3.85%;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      cursor: pointer;
+    }

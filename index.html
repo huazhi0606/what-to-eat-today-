@@ -1,85 +1,59 @@
 <!doctype html>
 <html lang="zh-CN">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>今天吃什么</title>
-    <meta name="description" content="按 Figma Frame 12 还原的今天吃什么 App 首页。" />
-    <link rel="stylesheet" href="./styles.css" />
-  </head>
-  <body>
-    <main class="app-shell">
-      <section class="app-frame" aria-label="今天吃什么">
-        <h1 class="logo">EAT</h1>
-
-        <div class="food-row food-row-top" aria-hidden="true">
-          <div class="food-track">
-            <div class="food-tile">
-              <img class="food-img strawberry" src="./assets/figma-frame-12/strawberry.png" alt="" />
-            </div>
-            <div class="food-tile">
-              <img class="food-img pie" src="./assets/figma-frame-12/pie.png" alt="" />
-            </div>
-            <div class="food-tile">
-              <img class="food-img strawberry-big" src="./assets/figma-frame-12/strawberry.png" alt="" />
-            </div>
-            <div class="food-tile"></div>
-            <div class="food-tile">
-              <img class="food-img strawberry" src="./assets/figma-frame-12/strawberry.png" alt="" />
-            </div>
-            <div class="food-tile">
-              <img class="food-img pie" src="./assets/figma-frame-12/pie.png" alt="" />
-            </div>
-            <div class="food-tile">
-              <img class="food-img strawberry-big" src="./assets/figma-frame-12/strawberry.png" alt="" />
-            </div>
-            <div class="food-tile"></div>
-          </div>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EAT · 今天想吃啥</title>
+  <link rel="stylesheet" href="./styles.css?v=20260801-2">
+</head>
+<body>
+  <main class="phone" aria-label="EAT 心情选餐界面，375×812">
+    <img src="svg/Frame.svg" width="375" height="812" alt="看你心情，今天想吃啥">
+    <section class="food-carousel" aria-label="食物轮播">
+      <div class="food-row">
+        <div class="food-track move-left">
+          <div class="food-card">🧁</div><div class="food-card">🥧</div><div class="food-card">🍓</div><div class="food-card">🍩</div>
+          <div class="food-card">🧁</div><div class="food-card">🥧</div><div class="food-card">🍓</div><div class="food-card">🍩</div>
         </div>
-
-        <div class="food-row food-row-bottom" aria-hidden="true">
-          <div class="food-tile">
-            <img class="food-img cupcake" src="./assets/figma-frame-12/cupcake.png" alt="" />
-          </div>
-          <div class="food-tile">
-            <img class="food-img chick" src="./assets/figma-frame-12/chick.png" alt="" />
-          </div>
-          <div class="food-tile">
-            <img class="food-img blueberry" src="./assets/figma-frame-12/blueberry.png" alt="" />
-          </div>
-          <div class="food-tile"></div>
+      </div>
+      <div class="food-row">
+        <div class="food-track move-right">
+          <div class="food-card">🐣</div><div class="food-card">🫐</div><div class="food-card">🍑</div><div class="food-card">🍋</div>
+          <div class="food-card">🐣</div><div class="food-card">🫐</div><div class="food-card">🍑</div><div class="food-card">🍋</div>
         </div>
-
-        <section class="panel">
-          <div class="title-block">
-            <p>看你心情</p>
-            <p>今天想吃啥</p>
-            <img src="./assets/figma-frame-12/green-stroke.svg" alt="" />
-          </div>
-
-          <div class="choice-area" aria-label="选择吃饭心情">
-            <button class="choice-card" type="button">
-              <span>随便</span>
-              <span>吃点</span>
-            </button>
-            <button class="choice-card is-active" type="button">
-              <span>正在</span>
-              <span>纠结</span>
-            </button>
-            <button class="choice-card" type="button">
-              <span>整点</span>
-              <span>好的</span>
-            </button>
-          </div>
-
-          <button class="pick-button" id="pickButton" type="button">
-            <span class="chance-dot" id="chanceCount">9</span>
-            <span id="pickText">帮我选</span>
-          </button>
-        </section>
+      </div>
+    </section>
+    <section class="mood-picker" aria-label="选择用餐心情">
+      <button class="mood-option" data-mood="casual" aria-pressed="false" type="button">
+        <img class="selected-art" src="svg/Group 10.svg" alt="随便吃点，已选中">
+        <span class="mood-content"><span class="mood-face"></span><span class="mood-label">随便<br>吃点</span></span>
+      </button>
+      <button class="mood-option" data-mood="indecisive" aria-pressed="true" type="button">
+        <img class="selected-art" src="svg/Group 1.svg" alt="正在纠结，已选中">
+        <span class="mood-content"><span class="mood-face"></span><span class="mood-label">正在<br>纠结</span></span>
+      </button>
+      <button class="mood-option" data-mood="treat" aria-pressed="false" type="button">
+        <img class="selected-art" src="svg/Group 2.svg" alt="整点好的，已选中">
+        <span class="mood-content"><span class="mood-face"></span><span class="mood-label">整点<br>好的</span></span>
+      </button>
+    </section>
+    <button class="choose-button" type="button" aria-label="帮我选"></button>
+    <section class="result-screen" aria-label="推荐结果">
+      <img class="result-art" src="svg/Frame17.svg" width="375" height="812" alt="推荐结果">
+      <button class="back-button" type="button" aria-label="返回选择页面"></button>
+      <button class="reselect-button" type="button" aria-label="重选，返回上一界面"></button>
+      <button class="share-button" type="button" aria-label="分享推荐结果"></button>
+      <section class="share-overlay" aria-label="分享面板">
+        <img class="share-art" src="svg/1111.svg" width="375" height="812" alt="分享好友或保存本地">
+        <button class="close-share-button" type="button" aria-label="关闭分享面板"></button>
       </section>
-    </main>
-
-    <script src="./app.js"></script>
-  </body>
+      <section class="retry-overlay" aria-label="重新选择">
+        <img class="retry-art" src="svg/11111.svg" width="375" height="812" alt="再试试还是换点别的">
+        <button class="retry-back-button" type="button" aria-label="返回上一步"></button>
+        <button class="retry-confirm-button" type="button" aria-label="重新选择并返回首页"></button>
+      </section>
+    </section>
+  </main>
+  <script src="./app.js?v=20260801-2" defer></script>
+</body>
 </html>
